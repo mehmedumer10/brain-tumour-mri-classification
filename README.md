@@ -1,8 +1,10 @@
+<p align="center"><img src="docs/images/banner.jpg" alt="Brain tumour MRI classification banner" width="100%"></p>
+
 # Brain tumour MRI classification
 
 Two hybrid deep learning models that classify a brain MRI scan as glioma, meningioma, pituitary tumour or no tumour. Each model runs a VGG network and a vision transformer (ViT-B/16) side by side on the same image and joins their features before the classifier, so local texture and global structure both contribute.
 
-<p align="center"><img src="docs/hybrid-vgg16-vit.png" alt="Architecture of the hybrid VGG16 and ViT-B/16 model" width="420"></p>
+<p align="center"><img src="docs/images/how-it-works.png" alt="How Brain tumour MRI classification works" width="100%"></p>
 
 ## Data
 
@@ -30,6 +32,8 @@ The second model swaps VGG16 for VGG19: [diagram](docs/hybrid-vgg19-vit.png).
 PyTorch on a GPU, 30 epochs, batch size 32. Adam (learning rate 0.001, weight decay 1e-4) with a step schedule (x0.1 every 5 epochs), class-weighted cross-entropy for the mild class imbalance, mixed precision, and gradient accumulation over 2 batches. The best checkpoint by validation loss is kept.
 
 ## Results
+
+<p align="center"><img src="docs/images/results.png" alt="Brain tumour MRI classification results" width="100%"></p>
 
 | Model | Training accuracy | Best validation accuracy | Validation loss |
 | --- | --- | --- | --- |
